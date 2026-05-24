@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGrow - Kalkulator Gizi & Deteksi Stunting Anak Modern</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="NutriGrow membantu orang tua memantau tumbuh kembang anak secara mandiri. Hitung status gizi (BB/U), deteksi risiko stunting (TB/U), serta dapatkan panduan nutrisi dan stimulasi tumbuh kembang anak sesuai standar WHO.">
+    <meta name="keywords" content="NutriGrow, Kalkulator Gizi Anak, Deteksi Stunting, Z-Score WHO, Tumbuh Kembang Anak, Monitoring Gizi">
+    <meta name="author" content="NutriGrow Team">
+
+    <!-- Bootstrap 5 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom Style CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-heart-pulse-fill"></i> NutriGrow
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#beranda"><i class="bi bi-house-door-fill me-1"></i>Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kalkulator"><i class="bi bi-calculator-fill me-1"></i>Kalkulator Gizi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rekomendasi-section"><i class="bi bi-patch-check-fill me-1"></i>Rekomendasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#monitoring"><i class="bi bi-graph-up-arrow me-1"></i>Monitoring</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="beranda" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content text-start">
+                    <span class="hero-badge"><i class="bi bi-shield-check me-1"></i>Terpercaya & Sesuai Standar WHO</span>
+                    <h1 class="hero-title">Kawal Tumbuh Kembang Si Kecil, Bebas Stunting</h1>
+                    <p class="hero-desc">NutriGrow adalah sistem deteksi dini stunting dan kalkulator gizi klinis modern berbasis Z-Score WHO. Ketahui status pertumbuhan, dapatkan rekomendasi makanan bergizi, dan pantau grafik perkembangannya secara mandiri dari rumah.</p>
+                    <div class="hero-buttons">
+                        <a href="#kalkulator" class="btn btn-primary-custom btn-lg"><i class="bi bi-play-fill me-1"></i>Mulai Deteksi Sekarang</a>
+                        <a href="#monitoring" class="btn btn-secondary-custom btn-lg"><i class="bi bi-clipboard-data-fill me-1"></i>Lihat Riwayat</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image-wrapper mt-5 mt-lg-0">
+                    <div class="hero-image-bg"></div>
+                    <!-- Inline SVG Child Nutrition illustration instead of external file for pure client side stability -->
+                    <svg class="hero-img img-fluid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="100%" height="auto">
+                        <!-- Background Circle -->
+                        <circle cx="300" cy="250" r="180" fill="#ccfbf1" opacity="0.6"/>
+                        <!-- Decorative shapes -->
+                        <circle cx="150" cy="120" r="20" fill="#fdba74" opacity="0.7"/>
+                        <circle cx="450" cy="380" r="15" fill="#2dd4bf" opacity="0.7"/>
+                        <!-- Mother and Child Graphic Elements -->
+                        <g transform="translate(100, 80)">
+                            <!-- Child Sitting -->
+                            <rect x="230" y="160" width="100" height="120" rx="30" fill="#0f766e" opacity="0.9"/>
+                            <circle cx="280" cy="110" r="45" fill="#fdba74"/>
+                            <!-- Smile -->
+                            <path d="M 270 120 Q 280 135 290 120" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <circle cx="265" cy="105" r="4" fill="#0f766e"/>
+                            <circle cx="295" cy="105" r="4" fill="#0f766e"/>
+                            <!-- Child Shirt -->
+                            <path d="M 230 200 L 330 200 L 310 280 L 250 280 Z" fill="#2dd4bf"/>
+                            <!-- Bowl of Food -->
+                            <path d="M 170 260 Q 200 310 230 260 Z" fill="#f97316"/>
+                            <rect x="180" y="240" width="40" height="20" rx="5" fill="#fef08a"/>
+                            <circle cx="200" cy="235" r="8" fill="#10b981"/> <!-- Broccoli element -->
+                            <!-- Spoon -->
+                            <path d="M 150 220 L 190 250" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                            <ellipse cx="190" cy="250" rx="10" ry="7" fill="#cbd5e1"/>
+                            <!-- Apple (Nutrition Symbol) -->
+                            <circle cx="100" cy="270" r="25" fill="#ef4444"/>
+                            <path d="M 100 245 Q 105 235 110 240" stroke="#15803d" stroke-width="4" fill="none"/>
+                            <path d="M 100 245 C 95 240 105 240 100 245 Z" fill="#15803d"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CALCULATOR & DETECTION -->
+    <main id="kalkulator" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Kalkulator Gizi & Deteksi Stunting</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Masukkan data si kecil untuk menganalisis status berat badan berdasarkan umur (BB/U) serta panjang/tinggi badan berdasarkan umur (TB/U).</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- FORM INPUT -->
+                <div class="col-lg-5">
+                    <div class="card-custom h-100">
+                        <h3 class="card-title-border"><i class="bi bi-pencil-square me-2 text-teal"></i>Data Anak</h3>
+                        <form id="calculatorForm" novalidate>
+                            <div class="mb-3">
+                                <label for="namaAnak" class="form-label">Nama Lengkap Anak</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" class="form-control" id="namaAnak" placeholder="Nama Si Kecil" required>
+                                </div>
+                                <div class="invalid-feedback">Nama anak wajib diisi.</div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="tanggalCek" class="form-label">Tanggal Cek</label>
+                                    <input type="date" class="form-control" id="tanggalCek" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="jenisKelamin" class="form-label">Jenis Kelamin</label>
+                                    <select class="form-select" id="jenisKelamin" required>
+                                        <option value="" disabled selected>Pilih...</option>
+                                        <option value="L">Laki-laki</option>
+                                        <option value="P">Perempuan</option>
+                                    </select>
+                                    <div class="invalid-feedback">Pilih jenis kelamin.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="umurBulan" class="form-label">Umur (Bulan)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                                    <input type="number" class="form-control" id="umurBulan" min="0" max="60" placeholder="0 - 60 Bulan" required>
+                                </div>
+                                <div class="form-text">Batas rentang deteksi adalah 0 hingga 60 bulan.</div>
+                                <div class="invalid-feedback">Umur harus antara 0 - 60 bulan.</div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label for="beratBadan" class="form-label">Berat Badan (BB)</label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.1" class="form-control" id="beratBadan" min="1" max="50" placeholder="Contoh: 8.5" required>
+                                        <span class="input-group-text">kg</span>
+                                    </div>
+                                    <div class="invalid-feedback">Masukkan berat badan valid (1 - 50 kg).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tinggiBadan" class="form-label">Tinggi / Panjang Badan</label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.1" class="form-control" id="tinggiBadan" min="30" max="150" placeholder="Contoh: 75" required>
+                                        <span class="input-group-text">cm</span>
+                                    </div>
+                                    <div class="invalid-feedback">Masukkan tinggi badan valid (30 - 150 cm).</div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom w-100 py-3"><i class="bi bi-clipboard-check me-2"></i>Analisis Status Gizi</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- DISPLAY RESULTS -->
+                <div class="col-lg-7">
+                    <!-- Before Calculation state -->
+                    <div id="resultPlaceholder" class="card-custom h-100 d-flex flex-column justify-content-center align-items-center text-center p-5">
+                        <div class="bg-teal-light rounded-circle p-4 mb-4" style="background-color: var(--primary-teal-light);">
+                            <i class="bi bi-activity text-teal" style="font-size: 3rem; color: var(--primary-teal);"></i>
+                        </div>
+                        <h4 class="fw-bold">Menunggu Analisis Data</h4>
+                        <p class="text-muted" style="max-width: 400px;">Isi formulir data pertumbuhan anak di sebelah kiri secara lengkap, lalu tekan tombol "Analisis Status Gizi" untuk melihat hasil analisis klinis stunting.</p>
+                    </div>
+
+                    <!-- Result Panel (Hidden initially) -->
+                    <div id="resultPanel" class="card-custom h-100 d-none">
+                        <h3 class="card-title-border mb-4"><i class="bi bi-clipboard-pulse me-2 text-teal"></i>Hasil Deteksi Pertumbuhan</h3>
+
+                        <!-- Banner Card -->
+                        <div id="resultBanner" class="result-card mb-4">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-1">Status Tumbuh Kembang: <span id="resNamaAnak" class="text-primary-teal">Anak</span></h5>
+                                    <p class="mb-3 text-muted" id="resIdentitas">Laki-laki, 12 Bulan</p>
+                                </div>
+                                <div id="resTanggal" class="badge bg-secondary p-2">24 Mei 2026</div>
+                            </div>
+                            
+                            <hr class="opacity-10 my-2">
+                            
+                            <div class="row g-3 mt-1">
+                                <div class="col-sm-6">
+                                    <div class="p-3 bg-white rounded-3 shadow-sm border border-light">
+                                        <div class="text-muted small mb-1">Status Gizi (BB/U)</div>
+                                        <div id="resStatusGiziBadge" class="status-badge bg-success">
+                                            <i class="bi bi-check-circle-fill"></i> <span id="resStatusGizi">Normal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="p-3 bg-white rounded-3 shadow-sm border border-light">
+                                        <div class="text-muted small mb-1">Status Tinggi/Stunting (TB/U)</div>
+                                        <div id="resStatusStuntingBadge" class="status-badge bg-success">
+                                            <i class="bi bi-check-circle-fill"></i> <span id="resStatusStunting">Normal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Z-Score Details -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-line-fill me-2 text-teal"></i>Analisis Z-Score WHO</h5>
+                            
+                            <!-- Z-Score BB/U -->
+                            <div class="zscore-visualizer mb-3">
+                                <div class="d-flex justify-content-between font-weight-bold mb-1">
+                                    <span class="fw-semibold">Z-Score Berat Badan / Umur (BB/U)</span>
+                                    <span id="resZScoreWfa" class="badge bg-dark">0.00 SD</span>
+                                </div>
+                                <div class="zscore-axis">
+                                    <div id="wfaPointer" class="zscore-pointer" style="left: 50%;"></div>
+                                </div>
+                                <div class="zscore-ticks">
+                                    <span>Gizi Buruk (-3)</span>
+                                    <span>Kurang (-2)</span>
+                                    <span>Normal (0)</span>
+                                    <span>Lebih (+1)</span>
+                                </div>
+                            </div>
+
+                            <!-- Z-Score TB/U -->
+                            <div class="zscore-visualizer">
+                                <div class="d-flex justify-content-between font-weight-bold mb-1">
+                                    <span class="fw-semibold">Z-Score Tinggi Badan / Umur (TB/U)</span>
+                                    <span id="resZScoreLhfa" class="badge bg-dark">0.00 SD</span>
+                                </div>
+                                <div class="zscore-axis">
+                                    <div id="lhfaPointer" class="zscore-pointer" style="left: 50%;"></div>
+                                </div>
+                                <div class="zscore-ticks">
+                                    <span>Sgt Pendek (-3)</span>
+                                    <span>Pendek (-2)</span>
+                                    <span>Normal (0)</span>
+                                    <span>Tinggi (+2)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save button -->
+                        <button id="btnSimpanRiwayat" class="btn btn-primary-custom w-100 py-3 mt-auto"><i class="bi bi-cloud-arrow-down-fill me-2"></i>Simpan ke Riwayat Monitoring</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- RECOMMENDATIONS & INTERVENTIONS -->
+    <section id="rekomendasi-section" class="py-5 bg-light d-none">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Rekomendasi Intervensi Nutrisi & Tumbuh Kembang</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Berdasarkan hasil analisis gizi dan tinggi badan si kecil, berikut adalah rekomendasi asupan porsi makan ideal dan tips stimulasi yang dipersonalisasi.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-custom">
+                        <!-- Navigation Tabs -->
+                        <ul class="nav nav-pills mb-4 justify-content-center" id="recommendationTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active btn px-4 me-2" id="nutrisi-tab" data-bs-toggle="pill" data-bs-target="#tab-nutrisi" type="button" role="tab" aria-controls="tab-nutrisi" aria-selected="true">
+                                    <i class="bi bi-egg-fried me-2"></i>Nutrisi & Porsi Makan Ideal
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link btn px-4" id="pola-asuh-tab" data-bs-toggle="pill" data-bs-target="#tab-pola-asuh" type="button" role="tab" aria-controls="tab-pola-asuh" aria-selected="false">
+                                    <i class="bi bi-people-fill me-2"></i>Pola Asuh & Stimulasi Tumbuh Kembang
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="recommendationTabContent">
+                            <!-- TAB NUTRISI -->
+                            <div class="tab-pane fade show active" id="tab-nutrisi" role="tabpanel" aria-labelledby="nutrisi-tab">
+                                <div class="row g-4">
+                                    <div class="col-md-5">
+                                        <div class="portion-card">
+                                            <h5 class="fw-bold mb-3 text-teal"><i class="bi bi-funnel-fill me-2"></i>Kebutuhan Makronutrisi Harian</h5>
+                                            <p class="small text-muted mb-4" id="nutrisiTargetHeader">Target asupan gizi harian yang direkomendasikan:</p>
+                                            
+                                            <div class="row g-3 text-center">
+                                                <div class="col-6">
+                                                    <div class="nutrition-value">
+                                                        <span class="text-teal">Karbohidrat</span>
+                                                        <h4 id="targetKarbo">~ g</h4>
+                                                        <span class="text-muted" id="percentKarbo">0%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="nutrition-value">
+                                                        <span class="text-teal">Protein</span>
+                                                        <h4 id="targetProtein" class="text-danger">~ g</h4>
+                                                        <span class="text-muted" id="percentProtein">0%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="nutrition-value">
+                                                        <span class="text-teal">Lemak</span>
+                                                        <h4 id="targetLemak">~ g</h4>
+                                                        <span class="text-muted" id="percentLemak">0%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="nutrition-value" style="background-color: var(--primary-teal-light);">
+                                                        <span class="text-teal fw-bold">Kalori Ideal</span>
+                                                        <h4 id="targetKalori" style="font-size: 1.25rem;">~ kkal</h4>
+                                                        <span class="text-muted">Harian</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-7">
+                                        <h5 class="fw-bold mb-3"><i class="bi bi-info-circle-fill me-2 text-teal"></i>Panduan Pola Makan & Intervensi Medis</h5>
+                                        <div class="alert alert-info border-0 rounded-3 mb-4" id="alertMedis" style="display:none;">
+                                            <div class="d-flex gap-2">
+                                                <i class="bi bi-exclamation-triangle-fill text-teal" style="font-size:1.5rem;"></i>
+                                                <div>
+                                                    <strong class="text-teal">Rujukan Puskesmas Direkomendasikan:</strong>
+                                                    <span id="rekomendasiRujukanText">Anak terdeteksi memiliki gangguan gizi atau stunting. Harap konsultasikan ke fasilitas kesehatan terdekat (Posyandu/Puskesmas) untuk pemeriksaan komprehensif.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div id="rekomendasiNutrisiMakan" class="mb-4">
+                                            <!-- Dynamic recommendations here -->
+                                        </div>
+
+                                        <h6 class="fw-bold text-teal mb-2"><i class="bi bi-cup-straw me-2"></i>Sumber Protein Hewani & Zinc yang Dianjurkan:</h6>
+                                        <div class="row g-2">
+                                            <div class="col-sm-6">
+                                                <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-3">
+                                                    <i class="bi bi-egg text-teal"></i>
+                                                    <span><strong>Telur Ayam:</strong> 1-2 butir/hari</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-3">
+                                                    <i class="bi bi-check-circle text-teal"></i>
+                                                    <span><strong>Ikan (Kembung, Salmon):</strong> Sumber Omega 3</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-3">
+                                                    <i class="bi bi-check-circle text-teal"></i>
+                                                    <span><strong>Daging Merah / Ayam:</strong> Zat besi tinggi</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-3">
+                                                    <i class="bi bi-cup text-teal"></i>
+                                                    <span><strong>Susu / Yogurt:</strong> Sumber Kalsium & Seng (Zinc)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAB POLA ASUH -->
+                            <div class="tab-pane fade" id="tab-pola-asuh" role="tabpanel" aria-labelledby="pola-asuh-tab">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="fw-bold mb-3 text-teal"><i class="bi bi-journal-check me-2"></i>Checklist Stimulasi Tumbuh Kembang</h5>
+                                        <p class="text-muted small mb-4">Pastikan si kecil dapat melakukan hal-hal berikut pada rentang usianya saat ini:</p>
+                                        <div id="stimulasiChecklistContainer">
+                                            <!-- Dynamic checkboxes here -->
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mt-4 mt-md-0">
+                                        <h5 class="fw-bold mb-3 text-teal"><i class="bi bi-heart-pulse me-2"></i>Jadwal Imunisasi & Tips Kebersihan</h5>
+                                        
+                                        <div class="p-3 bg-light rounded-3 mb-4">
+                                            <h6 class="fw-bold text-teal mb-2"><i class="bi bi-shield-plus me-2"></i>Imunisasi Sesuai Usia</h6>
+                                            <p class="mb-0" id="tipsImunisasiText">Segera cek buku KIA untuk memastikan imunisasi dasar lengkap sudah diperoleh.</p>
+                                        </div>
+
+                                        <div class="p-3 bg-light rounded-3">
+                                            <h6 class="fw-bold text-teal mb-2"><i class="bi bi-droplet-half me-2"></i>Tips Sanitasi & Pola Asuh Lingkungan</h6>
+                                            <ul class="mb-0 ps-3">
+                                                <li>Selalu cuci tangan pakai sabun sebelum menyiapkan makanan anak.</li>
+                                                <li>Gunakan sumber air bersih yang telah dimasak/difiltrasi untuk minum dan memasak MPASI.</li>
+                                                <li>Lakukan skrining tumbuh kembang di Posyandu rutin setiap bulan.</li>
+                                                <li>Ciptakan lingkungan rumah yang bersih dan bebas asap rokok.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MONITORING & CHART HISTORY -->
+    <section id="monitoring" class="history-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Sistem Monitoring Perkembangan Anak</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Catatan riwayat gizi dan visualisasi grafik tren pertumbuhan anak dari waktu ke waktu berdasarkan data yang disimpan.</p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <!-- CHART CONTAINER -->
+                <div class="col-lg-8">
+                    <div class="card-custom h-100">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                            <h4 class="fw-bold mb-0"><i class="bi bi-graph-up text-teal me-2"></i>Grafik Tren Pertumbuhan</h4>
+                            
+                            <!-- Child filter and Metric dropdowns -->
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="filterNamaAnak" class="form-label mb-0 text-nowrap fw-semibold small">Nama Anak:</label>
+                                    <select class="form-select form-select-sm" id="filterNamaAnak" style="min-width: 120px;">
+                                        <option value="">Semua Data</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 ms-md-2">
+                                    <label for="filterMetrikGrafik" class="form-label mb-0 text-nowrap fw-semibold small">Metrik:</label>
+                                    <select class="form-select form-select-sm" id="filterMetrikGrafik">
+                                        <option value="berat">Berat Badan (kg)</option>
+                                        <option value="tinggi" selected>Tinggi Badan (cm)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Canvas for Chart.js -->
+                        <div class="chart-container">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                        <div class="text-center mt-3 text-muted small">
+                            <i class="bi bi-info-circle me-1"></i>Grafik menampilkan tren kenaikan Berat Badan (kg) dan Tinggi Badan (cm) anak berdasarkan urutan input data pemeriksaan.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK STATS -->
+                <div class="col-lg-4">
+                    <div class="card-custom h-100 d-flex flex-column">
+                        <h4 class="card-title-border"><i class="bi bi-lightning-fill me-2 text-teal"></i>Ringkasan Data</h4>
+                        
+                        <div class="flex-grow-1 d-flex flex-column justify-content-around">
+                            <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3">
+                                <div class="bg-teal-light text-teal rounded-circle p-3" style="background-color: var(--primary-teal-light);">
+                                    <i class="bi bi-people" style="font-size: 1.5rem;"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0" id="statTotalAnak">0</h5>
+                                    <span class="text-muted small">Jumlah Anak Dipantau</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mt-3">
+                                <div class="bg-teal-light text-teal rounded-circle p-3" style="background-color: var(--primary-teal-light);">
+                                    <i class="bi bi-calendar3" style="font-size: 1.5rem;"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0" id="statTotalCek">0</h5>
+                                    <span class="text-muted small">Total Data Pemeriksaan</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mt-3">
+                                <div class="bg-teal-light text-teal rounded-circle p-3" style="background-color: var(--primary-teal-light);">
+                                    <i class="bi bi-clock-history" style="font-size: 1.5rem;"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-truncate" id="statUpdateTerakhir" style="max-width: 180px;">Belum ada data</h6>
+                                    <span class="text-muted small">Pemeriksaan Terakhir</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reset All History -->
+                        <button id="btnHapusSemua" class="btn btn-outline-danger w-100 mt-4"><i class="bi bi-trash3-fill me-2"></i>Kosongkan Riwayat</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTORY TABLE -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-custom">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                            <h4 class="fw-bold mb-0"><i class="bi bi-table text-teal me-2"></i>Rekam Medis Riwayat Gizi</h4>
+                            <span class="badge bg-teal-light text-teal" style="background-color: var(--primary-teal-light); color: var(--primary-teal); font-weight:600;"><i class="bi bi-database me-1"></i>Tersimpan di Browser (LocalStorage)</span>
+                        </div>
+
+                        <div class="table-custom-wrapper">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Tanggal Cek</th>
+                                        <th>Nama Anak</th>
+                                        <th>Jenis Kelamin</th>
+                                        <th>Umur</th>
+                                        <th>Berat (kg)</th>
+                                        <th>Tinggi (cm)</th>
+                                        <th>Status Gizi</th>
+                                        <th>Status Stunting</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <!-- Dynamic rows from script.js -->
+                                    <tr>
+                                        <td colspan="10" class="text-center py-4 text-muted">
+                                            <i class="bi bi-inbox me-2"></i>Belum ada data pemeriksaan tersimpan. Silakan gunakan kalkulator di atas.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="text-teal"><i class="bi bi-heart-pulse-fill"></i> NutriGrow</h5>
+                    <p class="text-muted" style="max-width: 400px; color: var(--slate-200) !important;">
+                        Platform terintegrasi pendeteksi dini stunting dan kalkulator nutrisi anak. Menggunakan standar WHO (World Health Organization) untuk membantu keluarga Indonesia sehat dan bebas stunting.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Tautan Berguna</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#kalkulator">Kalkulator Gizi</a></li>
+                        <li><a href="#rekomendasi-section">Rekomendasi</a></li>
+                        <li><a href="#monitoring">Monitoring Tumbuh Kembang</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Sumber Referensi Medis</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.who.int/tools/child-growth-standards" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>WHO Growth Standards</a></li>
+                        <li><a href="https://p2ptm.kemkes.go.id" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Kemenkes RI - Isi Piringku</a></li>
+                        <li><a href="https://sehatnegeriku.kemkes.go.id" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Kemenkes RI - Buku KIA</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">&copy; 2026 NutriGrow. Dibuat dengan <i class="bi bi-heart-fill text-danger"></i> untuk Indonesia Sehat Bebas Stunting.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Script JS -->
+    <script src="script.js"></script>
+</body>
+</html>
